@@ -1,0 +1,245 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage[letterpaper,left=1.07in,right=1.07in,top=.9in,bottom=.88in,footskip=24pt]{geometry}
+\usepackage{tikz}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{31,37,40}
+\definecolor{link}{RGB}{14,94,102}
+\hypersetup{linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Prime-degree trees for imaginary quadratic fields},
+ pdfauthor={Sergiu Alexandru Bîsceanu}}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep18\p@\relax}{}{}
+\def\ps@folio{\let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\hfil\normalfont\footnotesize\thepage\hfil}\let\@evenfoot\@oddfoot}
+\let\ps@plain\ps@folio
+\makeatother
+\pagestyle{folio}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\degB}{\operatorname{deg}_{\rm B}}
+\newtheorem*{theorem}{\bend Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\bend}{\llap{\begin{tikzpicture}[x=.72em,y=.72em,baseline=0pt]
+ \draw[line width=.9pt,line join=round,line cap=round]
+ (0,.94)--(.6,.94)..controls(.92,.94)and(.94,.78)..(.71,.55)--(.29,.12)
+ ..controls(.11,-.07)and(.27,-.16)..(.47,-.16)--(.95,-.16);\end{tikzpicture}\hspace{.8em}}}
+\newcommand{\treepic}[1]{%
+\begin{scope}[xscale=#1]
+\foreach \angle/\arms in {90/6,210/22,-30/33}{
+ \begin{scope}[rotate=\angle]
+ \draw[ink,line width=.6pt] (0,0)--(1.05,0);
+ \foreach \k in {2,...,\arms}{
+  \pgfmathsetmacro{\theta}{-121+242*(\k-2)/(\arms-2)}
+  \draw[ink,line width=.32pt] (1.05,0)--++(\theta:.63);
+  \draw[ink,fill=white,line width=.32pt] (1.05,0)++(\theta:.63) circle (1.15pt);
+ }
+ \fill[ink] (1.05,0) circle (2.4pt);
+ \end{scope}}
+\draw[ink,fill=white,line width=.7pt] (0,0) circle (2.5pt);
+\end{scope}}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Prime-degree trees for imaginary quadratic fields}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+For every prime $p>37$, the least degree of a dessin with field of moduli $\Q(\sqrt{-p})$ is $p$. We exhibit such trees by writing $p=uv+uw+vw$, and count the resulting mirror pairs in terms of the class number. A second construction gives a dessin of degree $\frac{3(m+1)}{2}$ for $\Q(\sqrt{-m})$ whenever $m\ge5$ is odd. At $m=13$ and $37$ it gives upper bounds of $21$ and $57$.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+\pdfbookmark[1]{Two trees and a quadratic field}{degree}
+Each tree below has $61$ edges. Stand at the white centre and read the black vertices clockwise, beginning with the one of valency $6$. On the left the three black vertices have valencies $6,33,22$, in that order. On the right they have valencies $6,22,33$. The branches can be recognized by their sizes, so an orientation-preserving homeomorphism cannot exchange the two drawings.
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=1.17cm]
+ \begin{scope}[xshift=-2.68cm]\treepic{1}\end{scope}
+ \begin{scope}[xshift=2.68cm]\treepic{-1}\end{scope}
+ \node[font=\small] at (0,0) {$\longleftrightarrow$};
+\end{tikzpicture}
+\par\smallskip
+{\footnotesize A conjugate pair. Each edge has just one black end, so the three valencies add up to $61$.}
+\end{center}
+
+Why should these pictures have anything to do with $\sqrt{-61}$? A \emph{dessin} is a connected bipartite graph on a closed oriented surface, with a disc for each face. It determines a Belyi map to the sphere. The black and white vertices lie over $0$ and $1$, the edges form the inverse image of $[0,1]$, and the only possible branch values are $0,1,\infty$. The absolute Galois group acts on these drawings through the algebraic coefficients of their maps \cite{G,SV}. The \emph{field of moduli} is the fixed field of the automorphisms preserving its isomorphism class. Throughout, the three target points keep their labels.
+
+Lando and Zvonkin give a formula for the field of a tree of this shape. If the three black valencies $a,b,c$ are distinct, its field of moduli is
+\[
+                      \Q\!\left(\sqrt{-abc(a+b+c)}\right).
+\]
+They use the opposite colours, which amounts to composing with $z\mapsto1-z$ \cite[Ex.~2.2.25]{LZ}. Zapponi gives the same formula \cite[App.~B]{Z}. In our picture $6+22+33=61$ and $6\cdot22\cdot33=66^2$. The square drops out, leaving $\Q(\sqrt{-61})$. Complex conjugation exchanges the two drawings.
+
+Could a dessin with fewer edges have the same field of moduli? Beckmann's ramification theorem says that a ramified prime of the field divides the order of the monodromy group \cite{B,Z}. For a dessin with $d$ edges this group permutes $d$ sheets, so its order divides $d!$. Since $61$ ramifies in $\Q(\sqrt{-61})$, we need at least $61$ edges, even if we allow a surface of higher genus. For a number field $K$, write $\degB(K)$ for the least degree of a dessin with field of moduli $K$.
+\begin{theorem}
+Let $K_p=\Q(\sqrt{-p})$. For every prime $p>37$, a plane tree realizes $\degB(K_p)=p$. The same holds for $7<p<37$ apart from $p=13$. At $13$ and $37$ we have
+\[
+ 13\le\degB(K_{13})\le21,\qquad 37\le\degB(K_{37})\le57.
+\]
+\end{theorem}
+Zapponi proved the equality for $p>7$ with $p\not\equiv1\pmod{12}$ \cite[Cor.~12]{Z}. The primes still to consider are therefore $p\equiv1\pmod{12}$. Our way into this case is to make the three valencies pairwise products. The condition that the valencies add to $p$ then becomes a representation problem for binary quadratic forms. The four smallest primes appear on page~\pageref{smalldegrees}.
+\clearpage
+\pdfbookmark[1]{Finding and counting the trees}{count}
+The calculation at $61$ suggests working backwards. Given a prime $p$, we want three distinct positive valencies whose sum is $p$ and whose product is a square. Adrianov used the same field formula to realize every imaginary quadratic field by a tree of diameter four \cite[Prop.~2.2.26]{LZ}. Here prescribing the number of edges imposes the extra condition on the sum.
+
+Write the valencies as $a=uv$, $b=uw$, $c=vw$. Their product is $(uvw)^2$, whatever positive integers we choose. At $61$ we can read off $6=2\cdot3$, $22=2\cdot11$, $33=3\cdot11$. At a general prime all that remains is to solve
+\[
+                uv+uw+vw=p,\qquad 0<u<v<w.                         \tag{1}
+\]
+For each solution, join three black vertices to a white centre, then attach white leaves until the black valencies are $uv,uw,vw$. There are exactly two cyclic orders at the centre, so we get one mirror pair.
+
+Let $N_p$ count the mirror pairs obtained from (1). The black valencies determine the triple because $u^2=\frac{ab}{c}$, $v=\frac{a}{u}$ and $w=\frac{b}{u}$. If $h_p$ is the class number of $K_p$, then for every prime $p>3$,
+\[
+  N_p=\begin{cases}\frac{h_p-2}{2},&p\equiv1\pmod4,\\[3pt]
+                          2h_p-1,&p\equiv3\pmod8,\\
+                          h_p-1,&p\equiv7\pmod8.
+           \end{cases}                                             \tag{2}
+\]
+There can be other minimal trees. At $61$, the valencies $(1,6,54)$ give square product $18^2$, yet $u^2=\frac{1}{9}$ rules out an integral triple in (1).
+
+\begin{proof}[Proof of the count]
+The identity $(u+v)(u+w)-u^2=p$ puts (1) into a familiar form. Write $[A,2B,C]$ for $Ax^2+2Bxy+Cy^2$. With
+\[
+           A=u+v,\qquad B=u,\qquad C=u+w,
+\]
+its discriminant is $4B^2-4AC=-4p$, and $0<u<v<w$ gives exactly $0<2B<A<C$. Conversely, any form of this discriminant satisfying the strict inequalities gives the triple $(B,A-B,C-B)$. This is Mordell's reduction for the equation $uv+uw+vw=n$, here at $n=p$ \cite{M,OS}.
+
+Each proper class has a unique reduced representative with $|2B|\le A\le C$, with $B\ge0$ on either equality. In the interior, each solution of (1) accounts for two forms $[A,\pm2B,C]$. It remains to count the forms left over. If $B=0$, then $AC=p$ gives $[1,0,p]$. If $A=2B>0$, then $B(2C-B)=p$ gives $[2,2,\frac{p+1}{2}]$. If $A=C$ and $B>0$, then $(A-B)(A+B)=p$ would give $2B=p-1>A$. Thus the number of reduced forms, including the imprimitive ones, is $2+2N_p$.
+
+When $p\equiv1\pmod4$, the discriminant $-4p$ is fundamental, so this number is $h_p$. When $p\equiv3\pmod4$, the fundamental discriminant is $-p$. Dividing the imprimitive forms by two accounts for $h_p$ forms. The primitive ones contribute $(2-\chi_{-p}(2))h_p$ by the class-number formula for the order of conductor two \cite[Th.~7.24]{Cox}. The unit index is one since $p>3$. The character at two is $-1$ for $p\equiv3\pmod8$ and $1$ for $p\equiv7\pmod8$. This gives (2).
+\end{proof}
+For $p\equiv1\pmod4$, the two boundary forms already account for two classes. By Kenku's classification, $h_p=2$ occurs only at $5,13,37$ \cite[Th.~5.1]{K}. Every other prime in this class therefore gives an interior form and a tree. For $p=4n+3>7$ we can even write down a triple. The numbers $1,3,n$ give $3+n+3n=p$. They are distinct since $n\ge2$ and $n=3$ gives $15$. In both cases Beckmann's bound proves minimality.
+\clearpage
+\pdfbookmark[1]{Computing a tree and reducing its equation}{equations}
+Let us recover the opening picture using only $p=61$. For a reduced form, $4p=4AC-4B^2\ge3A^2$. Hence $A\le9$ in this example. For each $A$ try $0<2B<A$ and keep $C=\frac{61+B^2}{A}$ when it is an integer greater than $A$. Only two forms survive.
+\[
+\begin{array}{c|c|c}
+ [A,2B,C] &(u,v,w)&(a,b,c)\\ \hline
+ {[5,4,13]} &(2,3,11)&(6,22,33)\\
+ {[7,6,10]} &(3,4,7)&(12,21,28).
+\end{array}
+\]
+The same search works at any prime, with $A\le\lfloor\sqrt{\frac{4p}{3}}\rfloor$.
+
+What polynomial draws a tree from the table? Place the white centre at $X=0$, the black vertex of valency $a$ at $1$, and the pole at infinity. The other black vertices are then the roots of $1-\alpha X$ and $1-\beta X$. The value at the centre is $1$, so the three valencies determine all the exponents. For $s^2=-p$ and $D=w(u+v)$ the result is
+\[
+ F_s(X)=(1-X)^a(1-\alpha X)^b(1-\beta X)^c,\qquad
+ \alpha=\frac{v(s-u)}{D},\quad \beta=-\frac{u(s+v)}{D}.            \tag{3}
+\]
+For the pictured pair this is
+\[
+       (1-X)^6\left(1-\frac{3(s-2)}{55}X\right)^{22}
+               \left(1+\frac{2(s+3)}{55}X\right)^{33}.
+\]
+One can check the formula without expanding a polynomial of degree $61$. Three sheets meet at the centre, so $F_s'$ must vanish twice at $0$. For our factored polynomial this asks for $a+b\alpha+c\beta=0$ and $a+b\alpha^2+c\beta^2=0$. Substitution gives both by (1), and the logarithmic derivative simplifies to
+\[
+ \frac{F_s'}{F_s}=\frac{-p\alpha\beta X^2}{(1-X)(1-\alpha X)(1-\beta X)}.
+\]
+The black points are distinct since $\alpha,\beta$ are nonreal and $\alpha-\beta=\frac{s}{w}$. The numerator leaves just one finite critical point away from the black vertices, namely the centre. The normalization also recovers the field directly. Any isomorphism to a conjugate must fix the centre, the pole and the black point of valency $a$. These are $0,\infty,1$, so the isomorphism is the identity. Changing the sign of $s$ moves the black point of valency $b$. Thus the field of moduli is $\Q(s)$.
+
+The drawing also records the monodromy. A loop about $0$ has three cycles, one for each black vertex. A loop about $1$ acts as a single $3$-cycle \cite[\S II.1]{CS}. Both permutations are even, and their group is primitive because $p$ is prime. The primitive group theorem for a $3$-cycle now gives $A_p$ \cite[Lemma~3.2]{DK}. There is a metric reading as well. Glue two equilateral triangles along their boundary to make the target sphere and lift them along the map \cite{PE,V}. At a point of local degree $e$ exactly $2e$ corners meet. The cone angle is $\frac{2\pi e}{3}$, so our white centre is flat.
+
+Return to $61$. Modulo $67$, the values $s=26,41$ give $(\alpha,\beta)=(61,16),(7,52)$, respectively. Modulo $83$ the two values of $s$ lie in $\mathbb F_{83^2}$ and Frobenius exchanges them \cite{F,Zold}. What happens at the ramified prime itself? For any triple (1), $D=p-uv$ gives $\alpha\equiv\beta\equiv1\pmod{s}$, so the polynomial becomes $1-X^p$. All three black vertices have fallen on $X=1$.
+
+To separate them, put $X=1+sT$. Now $\frac{\alpha-1}{s}=\frac{v+s}{D}$ and $\frac{\beta-1}{s}=\frac{s-u}{D}$, so the factors of (3) give
+\[
+ \frac{F_s(1+sT)}{(-s)^p}\equiv T^a\left(T-\frac{1}{u}\right)^b\left(T+\frac{1}{v}\right)^c\pmod{s}.
+\]
+The roots are distinct in $\Fp$ because $0<u+v<p$. For the opening picture they are $0,31,20$, with multiplicities $6,22,33$. Even at $61$ one can recover the three branches.
+
+\clearpage
+\pdfbookmark[1]{A rational map for the two exceptions}{exceptions}
+At $13$ and $37$ the count in (2) is zero. Could a different triple of valencies still work, as $(1,6,54)$ did at $61$? For each of these two primes, try $1\le a<\frac{p}{3}$ and $a<b<\frac{p-a}{2}$. None of the integers $ab(p-a-b)$ is a square. This exhausts the three-branch trees with distinct valencies. We turn to dessins with three faces, whose maps have three poles.
+
+The construction works for \emph{every odd integer} $m\ge5$ and gives
+\[
+       \degB\bigl(\Q(\sqrt{-m})\bigr)\le \frac{3(m+1)}{2},             \tag{4}
+\]
+improving Zapponi\textquoteright s bound $2m+4$ \cite[Prop.~10]{Z} for these $m$. Take zeros of orders $2k,b$ at $0,1$, and poles of orders $b,k,k$ at $t,y,z$, with $k>b>0$. Set $Q(X)=(X-y)(X-z)=X^2-HX+I$. Normalizing the value at infinity gives
+\[
+      G_t(X)=\frac{X^{2k}(X-1)^b}{(X-t)^b Q(X)^k}.                  \tag{5}
+\]
+In the coordinate $Z=\frac{1}{X}$ this is the family of Vidunas \cite[Ex.~4, (106)]{Vi} with exponents $(b,-b,-k)$. In degree $d=2k+b$, the zeros and poles account for $(d-2)+(d-3)=2d-5$ of the $2d-2$ units of ramification in Riemann--Hurwitz. The remaining three can all lie over $1$ if infinity has local degree four.
+The coefficient of $\frac{1}{X^{j+1}}$ in $\frac{G_t'}{G_t}$ is $b(1-t^j)-k(y^j+z^j)$ for $j\ge1$. The first three coefficients must vanish, giving
+\[
+         y^j+z^j=R_j,\qquad R_j=\frac{b}{k}(1-t^j),\qquad 1\le j\le3.
+\]
+The first two equations give $H=R_1$ and $I=\frac{H^2-R_2}{2}$. The third says $2R_3-3R_1R_2+R_1^3=0$. After cancelling $\frac{b}{k}(1-t)$ we obtain
+\[
+ (b+k)(b+2k)t^2+2(k^2-b^2)t+(b-k)(b-2k)=0.
+\]
+Its discriminant is $-12k^2(k-b)(k+b)$. To obtain the square class of $-m$, set $k-b=3$ and $k+b=m$. Then $k=\frac{m+3}{2}$ and $b=\frac{m-3}{2}$ are positive integers, and the discriminant is $-(6k)^2m$. With $s^2=-m$, one root is $t=\frac{2(ks-m)}{m(m+1)}$. Its conjugate comes from $-s$. In particular,
+\[
+\renewcommand{\arraystretch}{1.4}\begin{array}{c|c|c|c}
+ m &(k,b)& t &\deg G_t\\ \hline
+ 13&(8,5)&\frac{-13\pm8\sqrt{-13}}{91}&21\\[2pt]
+ 37&(20,17)&\frac{-37\pm20\sqrt{-37}}{703}&57.
+\end{array}
+\]
+For the branching, clear denominators and put $W=X(X-1)(X-t)Q(X)\,\frac{G_t'}{G_t}$. The three cancellations make $W$ constant. Its value at zero is $2ktI\ne0$, since $t$ is nonreal and
+\[
+ 2I=\frac{b}{k}(1-t)\big[\frac{b}{k}(1-t)-(1+t)\big].
+\]
+A repeated root of $Q$, or a root at $0,1,t$, would make the cleared derivative vanish there. Hence the five finite points are distinct and $G_t$ has degree $2k+b$. The leading term of $\frac{G_t'}{G_t}$ is $\frac{W}{X^5}$, so $G_t\!\left(\frac{1}{Z}\right)=1-\frac{W}{4}Z^4+O(Z^5)$. Thus infinity has local degree four, and all other critical points are zeros or poles.
+
+The two zeros have different orders and infinity is the only ramified point over $1$. Thus an isomorphism to a conjugate fixes $0,1,\infty$ and is the identity. It must preserve the unique pole of order $b$, at $t$. Since $t$ generates $\Q(s)$ and all coefficients lie there, this is the field of moduli. The degree $2k+b=\frac{3(m+1)}{2}$ proves (4).
+\clearpage
+\pdfbookmark[1]{Sharpness in the family and the smallest primes}{small}\label{smalldegrees}
+Can the same construction improve the bounds $21$ and $57$? Suppose a map (5) with this branching and with integers $k>b>0$ has field of moduli $K_p$ for a prime $p>3$. Put $x=k-b$ and $y=k+b$. The quadratic for $t$ has discriminant $-12k^2xy$, and the same three marked points fix the coordinate. Thus $3xy$ must be $p$ times an integer square. Since $p$ divides $x$ or $y$ and $0<x<y$, we have $y\ge p$. If $y=p$, then $3x$ is a square, so $x\ge3$. If $y>p$, then $3y+x>3p+3$. In either case
+\[
+             2k+b=\frac{3y+x}{2}\ge\frac{3(p+1)}{2}.
+\]
+Our choice $x=3$, $y=p$ attains this bound. A smaller dessin at $13$ or $37$ would therefore have to come from a different family. The exact minima at those two primes remain open here.
+
+\medskip
+\noindent
+For the four smallest primes the degree can exceed the ramified prime. The values and bounds are
+\[
+\begin{array}{c|cccc}
+ p&2&3&5&7\\ \hline
+ \degB(K_p)&7\ \text{or}\ 8&6&7&7
+\end{array}
+\]
+For $K_3$, the degree-six orbit of the group $6\mathrm T15$ with partition $(4,2)$ at each branch point has size two and has a model over $K_3$ \cite{DB}. Its field of moduli is therefore $K_3$. The seven-sheeted maps G29 and G35 of van Hoeij--Vidunas have fields of moduli $K_5$ and $K_7$ respectively \cite{HV}. For $K_2$ we can see the upper bound directly in a polynomial of degree eight.
+
+Take the reciprocal of map~42 in \href{https://www.math.fsu.edu/~hoeij/FiveSing/Belyi_inf_2_3}{van Hoeij and Kunwar\textquoteright s table}. Choose a root $c$ of $27c^2+14c+3=0$ and set $P(X)=(1+cX^2)(1-X^2)^3$. Its derivative is $2X(1-X^2)^2(c-3-4cX^2)$. At $X^2=\frac{c-3}{4c}$ its value is $\frac{27(c+1)^4}{256c^3}=1$, since $27(c+1)^4-256c^3=(c-3)^2(27c^2+14c+3)$. The triple zeros are $\pm1$, and the pole is infinity. Any isomorphism must therefore be $X\mapsto\pm X$, which leaves $c$ fixed. The field of moduli is $\Q(c)=K_2$.
+
+For the lower bounds at $2,3,5$ we use the complete catalogue through degree six \cite[Table~1.3.1]{DB}. Relabelling the three target points is defined over $\Q$, so one representative per such relabelling suffices. Through degree four the models are rational. Degree five adds only $\Q(i)$ and $\Q(\sqrt6)$, which rules out $K_3$ there. Through degree six, none of the fields of definition contains $K_2$ or $K_5$. This last assertion has a short local check. Each of the 18 distinct defining polynomials for the nonrational catalogue fields has a simple root modulo at least one prime in each row below.
+\[
+\begin{array}{c|c}
+ \text{field to exclude}& \text{primes to try}\\ \hline
+ K_2&239,61,31\\ K_5&239,173,13.
+\end{array}
+\]
+Each prime $q$ in a row is inert in the indicated quadratic field. A simple root lifts by Hensel's lemma and embeds the catalogue field into $\Q_q$, so it cannot contain that quadratic field. The accompanying script checks every polynomial and can reread all 107 passport files from the authors' database. At $p=7$, Beckmann gives the lower bound directly.
+
+There is a little more to say about $K_2$. In degree seven the catalogue is complete in genera zero and one \cite[Table~1.3.1]{DB}. The same simple-root test excludes $K_2$ in every populated file of these genera, using the inert primes $127,197,239,269$. The one remaining passport is a single orbit of size $32$ \cite[\S7.3]{DB}, so its field of moduli has degree $32$. Thus eight is the exact minimum on the sphere and remains the minimum if genus one is allowed. A seven-edge witness would have to live in genus two or three, since Riemann--Hurwitz bounds its genus by three.
+
+\smallskip
+\noindent
+\emph{Formal verification.} The accompanying Lean project verifies the two explicit constructions, their degrees, and the Galois fixed fields of their labelled maps. For the minimum over all dessins, Lean takes as hypotheses the classical class-number and ramification results and the passage from these polynomials to dessins. AI assistance contributed to the constructions, computations, and Lean formalization.
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{B} S. Beckmann, \href{https://doi.org/10.1016/0021-8693(89)90303-7}{Ramified primes in the field of moduli of branched coverings of curves}, J. Algebra \textbf{125} (1989), 236--255.
+\bibitem{CS} B. Collas and J.-J. Szczeciniarz, \href{https://collas.perso.math.cnrs.fr/publications.html}{Arithmetic homotopy geometry -- variations, concepts, and the desire line of thought}, manuscript (2026), \S II.1.
+\bibitem{Cox} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$}, Wiley, 1989, Th.~7.24.
+\bibitem{DK} B. Dupont, R. Kyriakoglou, V. Metaftsis, E. Prassidis and A. Singh, \href{https://arxiv.org/abs/2510.10192}{Pairs of tree dessins, their Shabat polynomials, and monodromy groups}, arXiv:2510.10192 (2025).
+\bibitem{DB} M. Musty, S. Schiavone, J. Sijsling and J. Voight, \href{https://doi.org/10.2140/obs.2019.2.375}{A database of Belyi maps}, Open Book Ser. \textbf{2} (2019), 375--392. \href{https://github.com/michaelmusty/BelyiDB/tree/aa663d2aded41c6844f3237ac26f687f7382bda3}{Catalogue and exact models}.
+\bibitem{HV} M. van Hoeij and R. Vidunas, \href{https://arxiv.org/abs/1212.3803}{Belyi functions for hyperbolic hypergeometric-to-Heun transformations}, esp. the \href{https://www.math.fsu.edu/~hoeij/Heun/2F1_Heun_Sorted_by_Degree}{tables of moduli fields}, G29 and G35.
+\bibitem{G} A. Grothendieck, \href{https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/EsquisseEng.pdf}{Sketch of a programme}, \S3, in \emph{Geometric Galois Actions 1}, LMS Lecture Note Ser. \textbf{242} (1997). The 1984 typescript is catalogued in the \href{https://grothendieck.umontpellier.fr/archives-grothendieck/}{Montpellier archives}, cote 119.
+\bibitem{K} M. A. Kenku, \href{https://doi.org/10.1112/plms/s3-22.4.734}{Determination of the even discriminants of complex quadratic fields of class-number 2}, Proc. London Math. Soc. (3) \textbf{22} (1971), 734--746.
+\bibitem{LZ} S. K. Lando and A. K. Zvonkin, \href{https://doi.org/10.1007/978-3-540-38361-1}{Graphs on Surfaces and Their Applications}, Springer, 2004.
+\bibitem{M} L. J. Mordell, \href{https://doi.org/10.2307/2387223}{On the number of solutions in positive integers of the equation $yz+zx+xy=n$}, Amer. J. Math. \textbf{45} (1923), 1--4.
+\bibitem{OS} C. O'Sullivan, \href{https://arxiv.org/abs/2408.14405}{Topographs for binary quadratic forms and class numbers}, arXiv:2408.14405 (2024), Theorems 5.1--5.2.
+\bibitem{V} G. B. Shabat, \href{https://elib.sfu-kras.ru/handle/2311/617}{Visualizing algebraic curves: from Riemann to Grothendieck}, J. Sib. Fed. Univ. Math. Phys. \textbf{1} (2008), 42--51, \S\S1.2--1.5.
+\bibitem{F} G. Shabat, \href{https://doi.org/10.1007/978-3-319-72299-3_16}{Counting Belyi pairs over finite fields}, in \emph{2016 MATRIX Annals}, MATRIX Book Ser. \textbf{1} (2018).
+\bibitem{SV} G. B. Shabat and V. A. Voevodsky, \href{https://doi.org/10.1007/978-0-8176-4576-2_8}{Drawing curves over number fields}, in \emph{The Grothendieck Festschrift}, vol. III (1990), 199--227, \S2.1.
+\bibitem{PE} G. B. Shabat and V. A. Voevodsky, \href{https://www.math.ias.edu/vladimir/sites/math.ias.edu.vladimir/files/Shabat_Voevodsky_Piece_wise_Euclidean.pdf}{Piece-wise Euclidean approximations of Jacobians of algebraic curves}, \S1.2.
+\bibitem{Vi} R. Vidunas, \href{https://doi.org/10.3390/math13010156}{Belyi maps from zeroes of hypergeometric polynomials}, Mathematics \textbf{13} (2025), art.~156, Ex.~4.
+\bibitem{Zold} L. Zapponi, \href{https://arxiv.org/abs/math/0108031}{Galois action on diameter four trees}, arXiv:math/0108031 (2001).
+\bibitem{Z} L. Zapponi, \href{https://arxiv.org/abs/math/0611135}{On the Belyi degree of a number field}, arXiv:math/0611135 (2006).
+\end{thebibliography}
+\end{document}
