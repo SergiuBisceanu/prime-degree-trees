@@ -128,7 +128,12 @@ def show_three_pole(m):
 
 def check_reductions():
     p = 61
-    triples = triples_from_forms(reduced_forms(-4*p))
+    forms = reduced_forms(-4*p)
+    # The figure uses B, half the middle coefficient in the stored forms.
+    assert {(a, middle // 2) for a, middle, _ in forms} == {
+        (1, 0), (2, 1), (5, -2), (5, 2), (7, -3), (7, 3)
+    }
+    triples = triples_from_forms(forms)
     assert triples == [(2, 3, 11), (3, 4, 7)]
     # Frobenius fixes both square roots at 67 and exchanges them at 83.
     assert [s for s in range(67) if (s*s + p) % 67 == 0] == [26, 41]
@@ -254,6 +259,39 @@ def check_degree_seven(catalogue):
     print("The last passport is the orbit of size 32 identified in MSSV, §7.3.")
 
 
+def check_degree_21_drawing():
+    """Read the three face boundaries from the cyclic orders in the drawing."""
+    # Edges 1, 2, 3 are the top, middle and bottom arcs. Edge 4 is the bridge.
+    # Label the leaves consecutively as we turn counterclockwise at each black vertex.
+    black_vertices = [
+        (1, 5, 6, 7, 8, 2, 9, 10, 11, 12, 13, 14, 15, 3, 16, 17),
+        (4, 18, 19, 20, 21),
+    ]
+    white_centre = (1, 4, 3, 2)
+
+    def successors(cycle):
+        return dict(zip(cycle, cycle[1:] + cycle[:1]))
+
+    black = {}
+    for vertex in black_vertices:
+        black.update(successors(vertex))
+    white = successors(white_centre)
+    unvisited = set(range(1, 22))
+    assert set(black) == unvisited
+    face_orders = []
+    while unvisited:
+        first = edge = min(unvisited)
+        order = 0
+        while edge in unvisited:
+            unvisited.remove(edge)
+            # One white turn and one black turn walk two sides of the face.
+            edge = black[white.get(edge, edge)]
+            order += 1
+        assert edge == first
+        face_orders.append(order)
+    assert sorted(face_orders) == [5, 8, 8]
+
+
 def run_checks(limit=2000):
     check_small_fields()
     primes = 0
@@ -278,6 +316,7 @@ def run_checks(limit=2000):
         primes += 1
         pairs += len(triples)
     check_reductions()
+    check_degree_21_drawing()
     for m in range(5, limit + 1, 2):
         check_three_pole(m)
     # Check the larger family a<b<c, a+b+c=p, abc square at the two
@@ -290,6 +329,7 @@ def run_checks(limit=2000):
     print(f"Checked {pairs} conjugate pairs for {primes} primes up to {limit}.")
     print(f"Verified the three-pole construction at every odd m from 5 through {limit}.")
     print("Verified both p=61 models at 61 and 67, and inertness at 83.")
+    print("Verified the six plotted forms at p=61 and the face orders 5,8,8 of the degree-21 drawing.")
     print("Checked all distinct square-product passports at p=13 and p=37: none.")
 
 

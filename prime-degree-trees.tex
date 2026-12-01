@@ -50,11 +50,12 @@
 \date{}
 \begin{document}
 \begin{abstract}
-For every prime $p>37$, the least degree of a dessin with field of moduli $\Q(\sqrt{-p})$ is $p$. We exhibit such trees by writing $p=uv+uw+vw$, and count the resulting mirror pairs in terms of the class number. A second construction gives a dessin of degree $\frac{3(m+1)}{2}$ for $\Q(\sqrt{-m})$ whenever $m\ge5$ is odd. At $m=13$ and $37$ it gives upper bounds of $21$ and $57$.
+For every prime $p>37$, the least degree of a dessin with field of moduli $\Q(\sqrt{-p})$ is $p$. Plane trees attain this minimum. We construct them from solutions of $p=uv+uw+vw$ and count the resulting mirror pairs in terms of the class number. A second construction gives a dessin of degree $\frac{3(m+1)}{2}$ for $\Q(\sqrt{-m})$ whenever $m\ge5$ is odd. At $m=13$ and $37$ it gives upper bounds of $21$ and $57$.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \pdfbookmark[1]{Two trees and a quadratic field}{degree}
-Each tree below has $61$ edges. Stand at the white centre and read the black vertices clockwise, beginning with the one of valency $6$. On the left the three black vertices have valencies $6,33,22$, in that order. On the right they have valencies $6,22,33$. The branches can be recognized by their sizes, so an orientation-preserving homeomorphism cannot exchange the two drawings.
+Each tree below has $61$ edges. From the white centre, read the black valencies clockwise, starting with $6$. On the left the order is $6,33,22$. On the right it is $6,22,33$. The three sizes distinguish the branches, so an orientation-preserving homeomorphism cannot exchange the trees.
+
 \begin{center}
 \begin{tikzpicture}[x=1.17cm,y=1.17cm]
  \begin{scope}[xshift=-2.68cm]\treepic{1}\end{scope}
@@ -65,7 +66,7 @@ Each tree below has $61$ edges. Stand at the white centre and read the black ver
 {\footnotesize A conjugate pair. Each edge has just one black end, so the three valencies add up to $61$.}
 \end{center}
 
-Why should these pictures have anything to do with $\sqrt{-61}$? A \emph{dessin} is a connected bipartite graph on a closed oriented surface, with a disc for each face. It determines a Belyi map to the sphere. The black and white vertices lie over $0$ and $1$, the edges form the inverse image of $[0,1]$, and the only possible branch values are $0,1,\infty$. The absolute Galois group acts on these drawings through the algebraic coefficients of their maps \cite{G,SV}. The \emph{field of moduli} is the fixed field of the automorphisms preserving its isomorphism class. Throughout, the three target points keep their labels.
+Where does $\sqrt{-61}$ enter the picture? A \emph{dessin} is a connected bipartite graph on a closed oriented surface whose faces are discs. It is the inverse image of $[0,1]$ under a Belyi map, with black vertices over $0$ and white vertices over $1$. The map has one sheet per edge and can branch only over $0,1,\infty$. The absolute Galois group acts on its algebraic coefficients \cite{G,SV}. The \emph{field of moduli} is the fixed field of the automorphisms preserving the map up to isomorphism, with all three target labels fixed.
 
 Lando and Zvonkin give a formula for the field of a tree of this shape. If the three black valencies $a,b,c$ are distinct, its field of moduli is
 \[
@@ -73,14 +74,16 @@ Lando and Zvonkin give a formula for the field of a tree of this shape. If the t
 \]
 They use the opposite colours, which amounts to composing with $z\mapsto1-z$ \cite[Ex.~2.2.25]{LZ}. Zapponi gives the same formula \cite[App.~B]{Z}. In our picture $6+22+33=61$ and $6\cdot22\cdot33=66^2$. The square drops out, leaving $\Q(\sqrt{-61})$. Complex conjugation exchanges the two drawings.
 
-Could a dessin with fewer edges have the same field of moduli? Beckmann's ramification theorem says that a ramified prime of the field divides the order of the monodromy group \cite{B,Z}. For a dessin with $d$ edges this group permutes $d$ sheets, so its order divides $d!$. Since $61$ ramifies in $\Q(\sqrt{-61})$, we need at least $61$ edges, even if we allow a surface of higher genus. For a number field $K$, write $\degB(K)$ for the least degree of a dessin with field of moduli $K$.
+Could a smaller dessin give the same field? Beckmann's theorem says that a ramified prime of the field of moduli divides the order of the monodromy group \cite{B,Z}. A dessin with $d$ edges has monodromy in $S_d$, so that order divides $d!$. Since $61$ ramifies in $\Q(\sqrt{-61})$, every dessin for this field has at least $61$ edges, in any genus. Write $\degB(K)$ for the least degree of a dessin with field of moduli $K$.
+
 \begin{theorem}
-Let $K_p=\Q(\sqrt{-p})$. For every prime $p>37$, a plane tree realizes $\degB(K_p)=p$. The same holds for $7<p<37$ apart from $p=13$. At $13$ and $37$ we have
+Let $K_p=\Q(\sqrt{-p})$. For every prime $p>7$ other than $13$ and $37$, a plane tree realizes $\degB(K_p)=p$. At $13$ and $37$ we have
 \[
  13\le\degB(K_{13})\le21,\qquad 37\le\degB(K_{37})\le57.
 \]
 \end{theorem}
-Zapponi proved the equality for $p>7$ with $p\not\equiv1\pmod{12}$ \cite[Cor.~12]{Z}. The primes still to consider are therefore $p\equiv1\pmod{12}$. Our way into this case is to make the three valencies pairwise products. The condition that the valencies add to $p$ then becomes a representation problem for binary quadratic forms. The four smallest primes appear on page~\pageref{smalldegrees}.
+Zapponi proved the equality for $p>7$ with $p\not\equiv1\pmod{12}$ \cite[Cor.~12]{Z}. For the remaining congruence class, we choose the valencies to be pairwise products. Making their sum equal $p$ then becomes a problem about binary quadratic forms. The four smallest primes appear on page~\pageref{smalldegrees}.
+
 \clearpage
 \pdfbookmark[1]{Finding and counting the trees}{count}
 The calculation at $61$ suggests working backwards. Given a prime $p$, we want three distinct positive valencies whose sum is $p$ and whose product is a square. Adrianov used the same field formula to realize every imaginary quadratic field by a tree of diameter four \cite[Prop.~2.2.26]{LZ}. Here prescribing the number of edges imposes the extra condition on the sum.
@@ -107,62 +110,92 @@ The identity $(u+v)(u+w)-u^2=p$ puts (1) into a familiar form. Write $[A,2B,C]$ 
 \]
 its discriminant is $4B^2-4AC=-4p$, and $0<u<v<w$ gives exactly $0<2B<A<C$. Conversely, any form of this discriminant satisfying the strict inequalities gives the triple $(B,A-B,C-B)$. This is Mordell's reduction for the equation $uv+uw+vw=n$, here at $n=p$ \cite{M,OS}.
 
-Each proper class has a unique reduced representative with $|2B|\le A\le C$, with $B\ge0$ on either equality. In the interior, each solution of (1) accounts for two forms $[A,\pm2B,C]$. It remains to count the forms left over. If $B=0$, then $AC=p$ gives $[1,0,p]$. If $A=2B>0$, then $B(2C-B)=p$ gives $[2,2,\frac{p+1}{2}]$. If $A=C$ and $B>0$, then $(A-B)(A+B)=p$ would give $2B=p-1>A$. Thus the number of reduced forms, including the imprimitive ones, is $2+2N_p$.
+Up to an integral change of variables of determinant one, each positive definite form has a unique reduced representative with $|2B|\le A\le C$ and $B\ge0$ on either equality. Each solution of (1) supplies a pair $[A,\pm2B,C]$. Which forms are left unpaired? If $B=0$, then $AC=p$ gives $[1,0,p]$. If $A=2B>0$, then $B(2C-B)=p$ gives $[2,2,\frac{p+1}{2}]$. If $A=C$ and $B>0$, then $(A-B)(A+B)=p$ would give $2B=p-1>A$. Thus the number of reduced forms, including the imprimitive ones, is $2+2N_p$.
 
-When $p\equiv1\pmod4$, the discriminant $-4p$ is fundamental, so this number is $h_p$. When $p\equiv3\pmod4$, the fundamental discriminant is $-p$. Dividing the imprimitive forms by two accounts for $h_p$ forms. The primitive ones contribute $(2-\chi_{-p}(2))h_p$ by the class-number formula for the order of conductor two \cite[Th.~7.24]{Cox}. The unit index is one since $p>3$. The character at two is $-1$ for $p\equiv3\pmod8$ and $1$ for $p\equiv7\pmod8$. This gives (2).
+When $p\equiv1\pmod4$, the discriminant $-4p$ is fundamental, so this number is $h_p$. When $p\equiv3\pmod4$, the fundamental discriminant is $-p$. The content is the gcd of the three coefficients. Its square divides $4p$, so every imprimitive form has content two. Dividing its coefficients by two gives a bijection with the $h_p$ reduced forms of discriminant $-p$. The primitive ones contribute $(2-\chi_{-p}(2))h_p$ by the class-number formula for the order of conductor two \cite[Th.~7.24]{Cox}. The unit index is one since $p>3$. The character at two is $-1$ for $p\equiv3\pmod8$ and $1$ for $p\equiv7\pmod8$. This gives (2).
 \end{proof}
-For $p\equiv1\pmod4$, the two boundary forms already account for two classes. By Kenku's classification, $h_p=2$ occurs only at $5,13,37$ \cite[Th.~5.1]{K}. Every other prime in this class therefore gives an interior form and a tree. For $p=4n+3>7$ we can even write down a triple. The numbers $1,3,n$ give $3+n+3n=p$. They are distinct since $n\ge2$ and $n=3$ gives $15$. In both cases Beckmann's bound proves minimality.
+For $p\equiv1\pmod4$, the two unpaired forms already account for two classes. By Kenku's classification, $h_p=2$ occurs only at $5,13,37$ \cite[Th.~5.1]{K}. Every other prime in this class therefore gives an interior form and a tree. For $p=4n+3>7$ we can even write down a triple. The numbers $1,3,n$ give $3+n+3n=p$. They are distinct since $n\ge2$ and $n=3$ gives $15$. In both cases Beckmann's bound proves minimality.
 \clearpage
 \pdfbookmark[1]{Computing a tree and reducing its equation}{equations}
-Let us recover the opening picture using only $p=61$. For a reduced form, $4p=4AC-4B^2\ge3A^2$. Hence $A\le9$ in this example. For each $A$ try $0<2B<A$ and keep $C=\frac{61+B^2}{A}$ when it is an integer greater than $A$. Only two forms survive.
-\[
-\begin{array}{c|c|c}
- [A,2B,C] &(u,v,w)&(a,b,c)\\ \hline
- {[5,4,13]} &(2,3,11)&(6,22,33)\\
- {[7,6,10]} &(3,4,7)&(12,21,28).
-\end{array}
-\]
-The same search works at any prime, with $A\le\lfloor\sqrt{\frac{4p}{3}}\rfloor$.
+To find the trees at $61$, use $4p=4AC-4B^2\ge3A^2$, which here gives $A\le9$. Try $|2B|\le A$ and keep the reduced forms for which $C=\frac{61+B^2}{A}$ is integral. The six points lie between $A=2|B|$ and $A=C$.
 
-What polynomial draws a tree from the table? Place the white centre at $X=0$, the black vertex of valency $a$ at $1$, and the pole at infinity. The other black vertices are then the roots of $1-\alpha X$ and $1-\beta X$. The value at the centre is $1$, so the three valencies determine all the exponents. For $s^2=-p$ and $D=w(u+v)$ the result is
+\begin{center}
+\begin{tikzpicture}[x=.42cm,y=.25cm,baseline={(0,0)},draw=ink,text=ink,font=\footnotesize]
+  % The curved boundary A=C has A^2-B^2=61.
+  \pgfmathsetmacro{\maxB}{sqrt(61/3)}
+  \draw[line width=.4pt] (0,0)--({2*\maxB},\maxB)
+    plot[domain=\maxB:-\maxB,samples=35,variable=\t] ({sqrt(61+\t*\t)},\t)--(0,0);
+  \draw[->,thin] (-.25,0)--(10.55,0) node[right] {$A$};
+  \draw[->,thin] (0,-4.75)--(0,5.25) node[above] {$B$};
+  \foreach \y in {-3,3}{\draw[thin] (-.11,\y)--(.11,\y);
+    \node[left=2pt] at (0,\y) {$\y$};}
+  \foreach \a/\b in {5/2,7/3}{
+    \draw[ink,densely dotted,line width=.45pt] (\a,-\b)--(\a,\b);
+    \fill[ink] (\a,-\b) circle (1.7pt) (\a,\b) circle (1.7pt);
+    \node[below left=1.3pt,inner sep=.4pt] at (\a,0) {$\a$};}
+  \foreach \a/\b in {1/0,2/1}{
+    \draw[fill=white,line width=.65pt] (\a,\b) circle (1.95pt);}
+\end{tikzpicture}
+\hspace{1.4em}
+$\begin{array}{c|c|c}
+ [A,2B,C] &(u,v,w)&(uv,uw,vw)\\ \hline
+ {[5,4,13]} &(2,3,11)&(6,22,33)\\
+ {[7,6,10]} &(3,4,7)&(12,21,28)
+\end{array}$
+\par\smallskip
+{\footnotesize Each dotted line joins two forms. Its upper point gives the triple in the table and hence a mirror pair.\\
+The open points $(1,0)$ and $(2,1)$ are the two unpaired forms.}
+\end{center}
+
+Put the white centre at $X=0$, the black vertex of valency $a$ at $1$, and the pole at infinity. The polynomial of the tree then has the form
 \[
- F_s(X)=(1-X)^a(1-\alpha X)^b(1-\beta X)^c,\qquad
- \alpha=\frac{v(s-u)}{D},\quad \beta=-\frac{u(s+v)}{D}.            \tag{3}
+ F_s(X)=(1-X)^a(1-\alpha X)^b(1-\beta X)^c.
 \]
+Three sheets meet at the centre, so $F_s'(0)=F_s''(0)=0$. This gives $b\alpha+c\beta=-a$ and $b\alpha^2+c\beta^2=-a$. Hence
+\[
+ bc(\alpha-\beta)^2=(b+c)(b\alpha^2+c\beta^2)-(b\alpha+c\beta)^2=-ap.
+\]
+Now $bc=aw^2$, so $\alpha-\beta=\frac{s}{w}$ with $s^2=-p$. Solving the linear equation gives
+\[
+ \alpha=\frac{v(s-u)}{D},\qquad \beta=-\frac{u(s+v)}{D},
+ \qquad D=w(u+v).                                                     \tag{3}
+\]
+
 For the pictured pair this is
 \[
        (1-X)^6\left(1-\frac{3(s-2)}{55}X\right)^{22}
                \left(1+\frac{2(s+3)}{55}X\right)^{33}.
 \]
-One can check the formula without expanding a polynomial of degree $61$. Three sheets meet at the centre, so $F_s'$ must vanish twice at $0$. For our factored polynomial this asks for $a+b\alpha+c\beta=0$ and $a+b\alpha^2+c\beta^2=0$. Substitution gives both by (1), and the logarithmic derivative simplifies to
+The logarithmic derivative now reduces to
 \[
  \frac{F_s'}{F_s}=\frac{-p\alpha\beta X^2}{(1-X)(1-\alpha X)(1-\beta X)}.
 \]
-The black points are distinct since $\alpha,\beta$ are nonreal and $\alpha-\beta=\frac{s}{w}$. The numerator leaves just one finite critical point away from the black vertices, namely the centre. The normalization also recovers the field directly. Any isomorphism to a conjugate must fix the centre, the pole and the black point of valency $a$. These are $0,\infty,1$, so the isomorphism is the identity. Changing the sign of $s$ moves the black point of valency $b$. Thus the field of moduli is $\Q(s)$.
+The three black points are distinct, and the only other finite critical point is the centre. Any isomorphism to a conjugate fixes the centre, the pole and the black point of valency $a$. Fixing $0,\infty,1$ makes it the identity. Changing the sign of $s$ moves the black point of valency $b$, so the field of moduli is $\Q(s)$.
 
-The drawing also records the monodromy. A loop about $0$ has three cycles, one for each black vertex. A loop about $1$ acts as a single $3$-cycle \cite[\S II.1]{CS}. Both permutations are even, and their group is primitive because $p$ is prime. The primitive group theorem for a $3$-cycle now gives $A_p$ \cite[Lemma~3.2]{DK}. There is a metric reading as well. Glue two equilateral triangles along their boundary to make the target sphere and lift them along the map \cite{PE,V}. At a point of local degree $e$ exactly $2e$ corners meet. The cone angle is $\frac{2\pi e}{3}$, so our white centre is flat.
+A loop about $0$ has three cycles, one per black vertex. A loop about $1$ acts as a $3$-cycle \cite[\S II.1]{CS}. Both are even, and prime degree gives primitivity, so the monodromy group is $A_p$ \cite[Lemma~3.2]{DK}. One can also read angles from the tree. Glue two equilateral triangles along their boundary to make the target sphere and lift them along the map \cite{PE,V}. At a point of local degree $e$, exactly $2e$ corners meet. The cone angle is $\frac{2\pi e}{3}$, so our white centre is flat.
 
-Return to $61$. Modulo $67$, the values $s=26,41$ give $(\alpha,\beta)=(61,16),(7,52)$, respectively. Modulo $83$ the two values of $s$ lie in $\mathbb F_{83^2}$ and Frobenius exchanges them \cite{F,Zold}. What happens at the ramified prime itself? For any triple (1), $D=p-uv$ gives $\alpha\equiv\beta\equiv1\pmod{s}$, so the polynomial becomes $1-X^p$. All three black vertices have fallen on $X=1$.
+For the pictured pair, modulo $67$ the two values $s=26,41$ give $(\alpha,\beta)=(61,16),(7,52)$. Modulo $83$ Frobenius exchanges the two square roots in $\mathbb F_{83^2}$ \cite{F,Zold}. At the ramified prime the three black vertices coincide. Indeed $(s)$ has residue field $\Fp$, where $D=p-uv$ is a unit. Thus $\alpha\equiv\beta\equiv1\pmod{s}$ and $F_s\equiv1-X^p$.
 
-To separate them, put $X=1+sT$. Now $\frac{\alpha-1}{s}=\frac{v+s}{D}$ and $\frac{\beta-1}{s}=\frac{s-u}{D}$, so the factors of (3) give
+To separate them, put $X=1+sT$. Now $\frac{\alpha-1}{s}=\frac{v+s}{D}$ and $\frac{\beta-1}{s}=\frac{s-u}{D}$, so the three linear factors give
 \[
  \frac{F_s(1+sT)}{(-s)^p}\equiv T^a\left(T-\frac{1}{u}\right)^b\left(T+\frac{1}{v}\right)^c\pmod{s}.
 \]
-The roots are distinct in $\Fp$ because $0<u+v<p$. For the opening picture they are $0,31,20$, with multiplicities $6,22,33$. Even at $61$ one can recover the three branches.
+The roots are distinct in $\Fp$ because $0<u+v<p$. For the opening picture they are $0,31,20$, with multiplicities $6,22,33$. The three branches reappear.
 
 \clearpage
 \pdfbookmark[1]{A rational map for the two exceptions}{exceptions}
-At $13$ and $37$ the count in (2) is zero. Could a different triple of valencies still work, as $(1,6,54)$ did at $61$? For each of these two primes, try $1\le a<\frac{p}{3}$ and $a<b<\frac{p-a}{2}$. None of the integers $ab(p-a-b)$ is a square. This exhausts the three-branch trees with distinct valencies. We turn to dessins with three faces, whose maps have three poles.
+At $13$ and $37$ the count in (2) is zero. Could other valencies work, as $(1,6,54)$ did at $61$? For each prime, try $1\le a<\frac{p}{3}$ and $a<b<\frac{p-a}{2}$. None of the products $ab(p-a-b)$ is a square. So we try a dessin with three faces. Its map has three poles.
 
-The construction works for \emph{every odd integer} $m\ge5$ and gives
+For every odd integer $m\ge5$ this gives
+
 \[
        \degB\bigl(\Q(\sqrt{-m})\bigr)\le \frac{3(m+1)}{2},             \tag{4}
 \]
-improving Zapponi\textquoteright s bound $2m+4$ \cite[Prop.~10]{Z} for these $m$. Take zeros of orders $2k,b$ at $0,1$, and poles of orders $b,k,k$ at $t,y,z$, with $k>b>0$. Set $Q(X)=(X-y)(X-z)=X^2-HX+I$. Normalizing the value at infinity gives
+improving Zapponi\textquoteright s bound $2m+4$ \cite[Prop.~10]{Z} for these $m$. Put zeros of orders $2k,b$ at $0,1$, and poles of orders $b,k,k$ at $t,y,z$, with $k>b>0$. Set $Q(X)=(X-y)(X-z)=X^2-HX+I$. Normalizing the value at infinity gives
 \[
       G_t(X)=\frac{X^{2k}(X-1)^b}{(X-t)^b Q(X)^k}.                  \tag{5}
 \]
-In the coordinate $Z=\frac{1}{X}$ this is the family of Vidunas \cite[Ex.~4, (106)]{Vi} with exponents $(b,-b,-k)$. In degree $d=2k+b$, the zeros and poles account for $(d-2)+(d-3)=2d-5$ of the $2d-2$ units of ramification in Riemann--Hurwitz. The remaining three can all lie over $1$ if infinity has local degree four.
+In the coordinate $Z=\frac{1}{X}$ this is the family of Vidunas \cite[Ex.~4, (106)]{Vi} with exponents $(b,-b,-k)$. In degree $d=2k+b$, the zeros and poles account for $(d-2)+(d-3)=2d-5$ of the $2d-2$ units of ramification. We put the remaining three at infinity by requiring local degree four there.
 The coefficient of $\frac{1}{X^{j+1}}$ in $\frac{G_t'}{G_t}$ is $b(1-t^j)-k(y^j+z^j)$ for $j\ge1$. The first three coefficients must vanish, giving
 \[
          y^j+z^j=R_j,\qquad R_j=\frac{b}{k}(1-t^j),\qquad 1\le j\le3.
@@ -171,24 +204,47 @@ The first two equations give $H=R_1$ and $I=\frac{H^2-R_2}{2}$. The third says $
 \[
  (b+k)(b+2k)t^2+2(k^2-b^2)t+(b-k)(b-2k)=0.
 \]
-Its discriminant is $-12k^2(k-b)(k+b)$. To obtain the square class of $-m$, set $k-b=3$ and $k+b=m$. Then $k=\frac{m+3}{2}$ and $b=\frac{m-3}{2}$ are positive integers, and the discriminant is $-(6k)^2m$. With $s^2=-m$, one root is $t=\frac{2(ks-m)}{m(m+1)}$. Its conjugate comes from $-s$. In particular,
-\[
-\renewcommand{\arraystretch}{1.4}\begin{array}{c|c|c|c}
+Its discriminant is $-12k^2(k-b)(k+b)$. To obtain the square class of $-m$, set $k-b=3$ and $k+b=m$. Then $k=\frac{m+3}{2}$ and $b=\frac{m-3}{2}$ are positive integers, and the discriminant is $-(6k)^2m$. With $s^2=-m$, one root is $t=\frac{2(ks-m)}{m(m+1)}$. The other comes from $-s$.
+\begin{center}
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[x=1.11cm,y=1.11cm,draw=ink,text=ink,font=\footnotesize]
+  \coordinate (W) at (0,0);
+  \coordinate (A) at (2.65,0);
+  \coordinate (B) at (-1.0,0);
+  \draw[line width=.6pt] (B)--(W)--(A)
+    (W)..controls (.15,1.40) and (2.50,1.40)..(A)
+    (W)..controls (.15,-1.40) and (2.50,-1.40)..(A);
+  \foreach \ang/\radius in {124/.65,139/.68,154/.68,169/.65,-170/.69,-162/.64,-154/.69,-146/.64,-138/.69,-130/.64,-122/.65,40/.65,-40/.65}{
+    \draw[line width=.32pt] (A)--++(\ang:\radius);
+    \draw[fill=white,line width=.32pt] (A)++(\ang:\radius) circle (1.2pt);}
+  \foreach \ang in {72,144,216,288}{
+    \draw[line width=.32pt] (B)--++(\ang:.55);
+    \draw[fill=white,line width=.32pt] (B)++(\ang:.55) circle (1.2pt);}
+  \fill[ink] (A) circle (2.4pt) (B) circle (2.4pt);
+  \draw[fill=white,line width=.7pt] (W) circle (2.5pt);
+  \node at (1.12,.40) {$5$};
+  \node at (1.12,-.40) {$8$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.51\linewidth}\centering
+$\renewcommand{\arraystretch}{1.5}\begin{array}{c|c|c|c}
  m &(k,b)& t &\deg G_t\\ \hline
  13&(8,5)&\frac{-13\pm8\sqrt{-13}}{91}&21\\[2pt]
- 37&(20,17)&\frac{-37\pm20\sqrt{-37}}{703}&57.
-\end{array}
-\]
-For the branching, clear denominators and put $W=X(X-1)(X-t)Q(X)\,\frac{G_t'}{G_t}$. The three cancellations make $W$ constant. Its value at zero is $2ktI\ne0$, since $t$ is nonreal and
-\[
- 2I=\frac{b}{k}(1-t)\big[\frac{b}{k}(1-t)-(1+t)\big].
-\]
+ 37&(20,17)&\frac{-37\pm20\sqrt{-37}}{703}&57
+\end{array}$
+\end{minipage}
+\par\smallskip
+{\footnotesize The $21$-edge dessin at $m=13$, up to reflection. The bounded faces contain four and seven leaves.\\
+Counting each pendant edge twice gives boundary lengths $10,16,16$ (the last outside), hence pole orders $5,8,8$.}
+\end{center}
+
+To check the branching, clear denominators in $\frac{G_t'}{G_t}$. The three cancellations make $W=X(X-1)(X-t)Q(X)\,\frac{G_t'}{G_t}$ constant. Its value at $0$ is $2ktI$. If $I=0$, then $R_1^2=R_2$ gives $b(1-t)=k(1+t)$, impossible for nonreal $t$. Thus $W\ne0$.
 A repeated root of $Q$, or a root at $0,1,t$, would make the cleared derivative vanish there. Hence the five finite points are distinct and $G_t$ has degree $2k+b$. The leading term of $\frac{G_t'}{G_t}$ is $\frac{W}{X^5}$, so $G_t\!\left(\frac{1}{Z}\right)=1-\frac{W}{4}Z^4+O(Z^5)$. Thus infinity has local degree four, and all other critical points are zeros or poles.
 
-The two zeros have different orders and infinity is the only ramified point over $1$. Thus an isomorphism to a conjugate fixes $0,1,\infty$ and is the identity. It must preserve the unique pole of order $b$, at $t$. Since $t$ generates $\Q(s)$ and all coefficients lie there, this is the field of moduli. The degree $2k+b=\frac{3(m+1)}{2}$ proves (4).
+The orders of the two zeros distinguish $0$ from $1$. Infinity is the unique fourfold point over $1$. An isomorphism to a conjugate fixes all three, so it is the identity and $t$, the pole of order $b$, must be fixed. Since $t$ generates $\Q(s)$ and all coefficients lie there, this is the field of moduli. The degree $2k+b=\frac{3(m+1)}{2}$ gives (4).
 \clearpage
 \pdfbookmark[1]{Sharpness in the family and the smallest primes}{small}\label{smalldegrees}
-Can the same construction improve the bounds $21$ and $57$? Suppose a map (5) with this branching and with integers $k>b>0$ has field of moduli $K_p$ for a prime $p>3$. Put $x=k-b$ and $y=k+b$. The quadratic for $t$ has discriminant $-12k^2xy$, and the same three marked points fix the coordinate. Thus $3xy$ must be $p$ times an integer square. Since $p$ divides $x$ or $y$ and $0<x<y$, we have $y\ge p$. If $y=p$, then $3x$ is a square, so $x\ge3$. If $y>p$, then $3y+x>3p+3$. In either case
+The two zeros and the fourfold point put the map of our $21$-edge drawing in the form (5). The quadratic for $t$ leaves just the two conjugate choices. Could other pole orders improve the bounds? Suppose (5) has this branching and field of moduli $K_p$, with $p>3$ prime. Put $x=k-b$ and $y=k+b$. The quadratic for $t$ has discriminant $-12k^2xy$, and the same three marked points fix the coordinate. Thus $3xy$ must be $p$ times an integer square. Since $p$ divides $x$ or $y$ and $0<x<y$, we have $y\ge p$. If $y=p$, then $3x$ is a square, so $x\ge3$. If $y>p$, then $3y+x>3p+3$. In either case
 \[
              2k+b=\frac{3y+x}{2}\ge\frac{3(p+1)}{2}.
 \]
@@ -196,27 +252,27 @@ Our choice $x=3$, $y=p$ attains this bound. A smaller dessin at $13$ or $37$ wou
 
 \medskip
 \noindent
-For the four smallest primes the degree can exceed the ramified prime. The values and bounds are
+For the four smallest primes the picture is as follows.
 \[
 \begin{array}{c|cccc}
  p&2&3&5&7\\ \hline
  \degB(K_p)&7\ \text{or}\ 8&6&7&7
 \end{array}
 \]
-For $K_3$, the degree-six orbit of the group $6\mathrm T15$ with partition $(4,2)$ at each branch point has size two and has a model over $K_3$ \cite{DB}. Its field of moduli is therefore $K_3$. The seven-sheeted maps G29 and G35 of van Hoeij--Vidunas have fields of moduli $K_5$ and $K_7$ respectively \cite{HV}. For $K_2$ we can see the upper bound directly in a polynomial of degree eight.
+For $K_3$, the degree-six maps with group $6\mathrm T15$ and partition $(4,2)$ at each branch point form an orbit of size two with a model over $K_3$ \cite{DB}. Its field of moduli is therefore $K_3$. The seven-sheeted maps G29 and G35 of van Hoeij--Vidunas have fields of moduli $K_5$ and $K_7$ respectively \cite{HV}. A polynomial of degree eight gives the upper bound for $K_2$.
 
 Take the reciprocal of map~42 in \href{https://www.math.fsu.edu/~hoeij/FiveSing/Belyi_inf_2_3}{van Hoeij and Kunwar\textquoteright s table}. Choose a root $c$ of $27c^2+14c+3=0$ and set $P(X)=(1+cX^2)(1-X^2)^3$. Its derivative is $2X(1-X^2)^2(c-3-4cX^2)$. At $X^2=\frac{c-3}{4c}$ its value is $\frac{27(c+1)^4}{256c^3}=1$, since $27(c+1)^4-256c^3=(c-3)^2(27c^2+14c+3)$. The triple zeros are $\pm1$, and the pole is infinity. Any isomorphism must therefore be $X\mapsto\pm X$, which leaves $c$ fixed. The field of moduli is $\Q(c)=K_2$.
 
-For the lower bounds at $2,3,5$ we use the complete catalogue through degree six \cite[Table~1.3.1]{DB}. Relabelling the three target points is defined over $\Q$, so one representative per such relabelling suffices. Through degree four the models are rational. Degree five adds only $\Q(i)$ and $\Q(\sqrt6)$, which rules out $K_3$ there. Through degree six, none of the fields of definition contains $K_2$ or $K_5$. This last assertion has a short local check. Each of the 18 distinct defining polynomials for the nonrational catalogue fields has a simple root modulo at least one prime in each row below.
+For the lower bounds at $2,3,5$, the catalogue is complete through degree six \cite[Table~1.3.1]{DB}. Permuting the target labels preserves the field of moduli. Through degree four all models are rational, and degree five adds only $\Q(i)$ and $\Q(\sqrt6)$. This excludes $K_3$ below degree six. To exclude $K_2$ and $K_5$ through degree six, take the $18$ defining polynomials of the nonrational catalogue fields. Each has a simple root modulo some prime in each row below.
 \[
 \begin{array}{c|c}
  \text{field to exclude}& \text{primes to try}\\ \hline
  K_2&239,61,31\\ K_5&239,173,13.
 \end{array}
 \]
-Each prime $q$ in a row is inert in the indicated quadratic field. A simple root lifts by Hensel's lemma and embeds the catalogue field into $\Q_q$, so it cannot contain that quadratic field. The accompanying script checks every polynomial and can reread all 107 passport files from the authors' database. At $p=7$, Beckmann gives the lower bound directly.
+Each prime $q$ in a row is inert in the indicated quadratic field. A simple root lifts by Hensel's lemma and embeds the catalogue field into $\Q_q$, so it cannot contain that quadratic field. The script checks all $107$ passports, each specifying a genus, a monodromy group and three ramification partitions. At $p=7$, Beckmann gives the lower bound directly.
 
-There is a little more to say about $K_2$. In degree seven the catalogue is complete in genera zero and one \cite[Table~1.3.1]{DB}. The same simple-root test excludes $K_2$ in every populated file of these genera, using the inert primes $127,197,239,269$. The one remaining passport is a single orbit of size $32$ \cite[\S7.3]{DB}, so its field of moduli has degree $32$. Thus eight is the exact minimum on the sphere and remains the minimum if genus one is allowed. A seven-edge witness would have to live in genus two or three, since Riemann--Hurwitz bounds its genus by three.
+At $p=2$ we can go further. The degree-seven catalogue is complete in genera zero and one \cite[Table~1.3.1]{DB}. The same simple-root test excludes $K_2$ in every populated file of these genera, using the inert primes $127,197,239,269$. The one remaining passport is a single orbit of size $32$ \cite[\S7.3]{DB}, so its field of moduli has degree $32$. Thus eight is the minimum in genus at most one. A seven-edge witness would have genus two or three by Riemann--Hurwitz.
 
 \smallskip
 \noindent

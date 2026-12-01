@@ -12,7 +12,7 @@ For every odd integer $m\ge5$, a second construction gives a rational Belyi map 
 
 ## Reproduce the calculations
 
-From the repository root, the first command recovers the trees for 61. The second runs the exact arithmetic checks through 2000. Both use the Python standard library.
+From the repository root, the first command recovers the trees for 61. The second verifies the two figures on pages 3 and 4 and runs the arithmetic checks through 2000. Both use the Python standard library.
 
 ```sh
 python3 checks/prime_degree_trees.py 61
