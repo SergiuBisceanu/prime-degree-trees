@@ -88,7 +88,7 @@ Zapponi proved the equality for $p>7$ with $p\not\equiv1\pmod{12}$ \cite[Cor.~12
 \pdfbookmark[1]{Finding and counting the trees}{count}
 The calculation at $61$ suggests working backwards. Given a prime $p$, we want three distinct positive valencies whose sum is $p$ and whose product is a square. Adrianov used the same field formula to realize every imaginary quadratic field by a tree of diameter four \cite[Prop.~2.2.26]{LZ}. Here prescribing the number of edges imposes the extra condition on the sum.
 
-Write the valencies as $a=uv$, $b=uw$, $c=vw$. Their product is $(uvw)^2$, whatever positive integers we choose. At $61$ we can read off $6=2\cdot3$, $22=2\cdot11$, $33=3\cdot11$. At a general prime all that remains is to solve
+Write the valencies as $a=uv$, $b=uw$, $c=vw$. Their product is $(uvw)^2$, whatever positive integers we choose. At $61$ we can read off $6=2\cdot3$, $22=2\cdot11$, $33=3\cdot11$. For a general prime we therefore seek
 \[
                 uv+uw+vw=p,\qquad 0<u<v<w.                         \tag{1}
 \]
@@ -114,7 +114,7 @@ Up to an integral change of variables of determinant one, each positive definite
 
 When $p\equiv1\pmod4$, the discriminant $-4p$ is fundamental, so this number is $h_p$. When $p\equiv3\pmod4$, the fundamental discriminant is $-p$. The content is the gcd of the three coefficients. Its square divides $4p$, so every imprimitive form has content two. Dividing its coefficients by two gives a bijection with the $h_p$ reduced forms of discriminant $-p$. The primitive ones contribute $(2-\chi_{-p}(2))h_p$ by the class-number formula for the order of conductor two \cite[Th.~7.24]{Cox}. The unit index is one since $p>3$. The character at two is $-1$ for $p\equiv3\pmod8$ and $1$ for $p\equiv7\pmod8$. This gives (2).
 \end{proof}
-For $p\equiv1\pmod4$, the two unpaired forms already account for two classes. By Kenku's classification, $h_p=2$ occurs only at $5,13,37$ \cite[Th.~5.1]{K}. Every other prime in this class therefore gives an interior form and a tree. For $p=4n+3>7$ we can even write down a triple. The numbers $1,3,n$ give $3+n+3n=p$. They are distinct since $n\ge2$ and $n=3$ gives $15$. In both cases Beckmann's bound proves minimality.
+For $p\equiv1\pmod4$, the two unpaired forms already account for two classes. By Kenku's classification, $h_p=2$ occurs only at $5,13,37$ \cite[Th.~5.1]{K}. Every other prime in this class therefore gives an interior form and a tree. For $p=4n+3>7$, sort $1,3,n$ to obtain $u,v,w$. Their pairwise products sum to $3+n+3n=p$. They are distinct since $n\ge2$ and $n=3$ gives $15$. In both cases Beckmann's bound proves minimality.
 \clearpage
 \pdfbookmark[1]{Computing a tree and reducing its equation}{equations}
 To find the trees at $61$, use $4p=4AC-4B^2\ge3A^2$, which here gives $A\le9$. Try $|2B|\le A$ and keep the reduced forms for which $C=\frac{61+B^2}{A}$ is integral. The six points lie between $A=2|B|$ and $A=C$.
@@ -184,9 +184,7 @@ The roots are distinct in $\Fp$ because $0<u+v<p$. For the opening picture they 
 
 \clearpage
 \pdfbookmark[1]{A rational map for the two exceptions}{exceptions}
-At $13$ and $37$ the count in (2) is zero. Could other valencies work, as $(1,6,54)$ did at $61$? For each prime, try $1\le a<\frac{p}{3}$ and $a<b<\frac{p-a}{2}$. None of the products $ab(p-a-b)$ is a square. So we try a dessin with three faces. Its map has three poles.
-
-For every odd integer $m\ge5$ this gives
+At $13$ and $37$ the count in (2) is zero. The valencies $(1,6,54)$ at $61$ suggest trying triples outside (1). But for $p=13,37$, running through $1\le a<\frac{p}{3}$ and $a<b<\frac{p-a}{2}$ gives no square among the products $ab(p-a-b)$. We turn to a dessin with three faces. Its map has three poles, and the same construction works for every odd $m\ge5$, giving
 
 \[
        \degB\bigl(\Q(\sqrt{-m})\bigr)\le \frac{3(m+1)}{2},             \tag{4}
@@ -252,7 +250,7 @@ Our choice $x=3$, $y=p$ attains this bound. A smaller dessin at $13$ or $37$ wou
 
 \medskip
 \noindent
-For the four smallest primes the picture is as follows.
+Among the four smallest primes, only $p=2$ remains undecided.
 \[
 \begin{array}{c|cccc}
  p&2&3&5&7\\ \hline
