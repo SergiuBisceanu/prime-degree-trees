@@ -26,3 +26,5 @@ python3 checks/prime_degree_trees.py --census /path/to/BelyiDB --census-seven /p
 ```
 
 With Tectonic installed, rebuild the illustrated paper with `tectonic prime-degree-trees.tex`. The [Lean project](lean/README.md) includes the pinned toolchain, build instructions, and an axiom audit. It verifies both constructions and their fields of moduli. The minimum over all dessins takes the classical class-number and ramification results and the passage from polynomial covers to dessins as explicit hypotheses.
+
+The Lean certificates are produced by LLMs.
