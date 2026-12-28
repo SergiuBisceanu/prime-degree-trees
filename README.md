@@ -2,7 +2,7 @@
 
 For every prime $p>37$, the least degree of a dessin with field of moduli $\mathbb{Q}(\sqrt{-p})$ is $p$. A plane tree attains it.
 
-[Paper](prime-degree-trees.pdf) · [LaTeX](prime-degree-trees.tex) · [Lean proofs and assumptions](lean/README.md) · [Calculations](checks/prime_degree_trees.py)
+2026-12-01 · [Paper](prime-degree-trees.pdf) · [LaTeX](prime-degree-trees.tex) · [Lean proofs and assumptions](lean/README.md) · [Calculations](checks/prime_degree_trees.py)
 
 ```sh
 python3 checks/prime_degree_trees.py 61
