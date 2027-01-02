@@ -1,12 +1,6 @@
 # Prime-degree trees in Lean
 
-Run these commands from this directory with Elan installed. The toolchain file selects Lean 4.24.0. The manifest pins mathlib to `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
-
-```sh
-lake exe cache get
-lake build
-lake env lean Audit.lean
-```
+The [paper](../prime-degree-trees.pdf) proves that for every prime $p>37$ the least degree of a dessin with field of moduli $\mathbb{Q}(\sqrt{-p})$ is $p$. A plane tree attains it. The [four inputs](#scope-of-the-minimum-theorem) to the minimum theorem are explicit hypotheses in Lean.
 
 The main construction is `PrimeDegreeTrees.triple_realizes_projective_field` in [Projective.lean](PrimeDegreeTrees/Projective.lean). Give it positive integers $u<v<w$ with $uv+uw+vw=p$ and a square root $s$ of $-p$ in an algebraic closure of the rationals. It proves the existence of a polynomial of degree $p$ whose finite critical values belong to $\{0,1\}$ and whose projective field of moduli is exactly $\mathbb Q(s)$. A finite critical value is tested over the algebraic closure of the coefficient field. The Galois stabilizer allows every invertible Möbius substitution on the source.
 
@@ -38,3 +32,26 @@ For the second construction, `PrimeDegreeTrees.ExceptionalMaps.uniform_cover` bu
 The theorem statements expose all four assumptions. The class-number counts in the other two residue classes use the classical conductor-two evaluations as hypotheses of `counts_of_classical_inputs`. The paper supplies the equivalence between the three labelled fibre divisors and the corresponding rational cover, the identification with dessins, the monodromy and reduction arguments, and the small-degree catalogue results.
 
 `Audit.lean` prints the transitive axiom dependencies of the constructions and theorems listed there. The only foundations used are Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
+
+## Build instructions
+
+Run these commands from the `lean/` directory with Elan installed. The toolchain file selects Lean 4.24.0. The manifest pins mathlib to `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+From the repository root, build the [paper](../prime-degree-trees.pdf) with `tectonic prime-degree-trees.tex`. To construct the example for $p=61$ and repeat the [finite checks](../checks/prime_degree_trees.py), run
+
+```sh
+python3 checks/prime_degree_trees.py 61
+python3 checks/prime_degree_trees.py --check
+```
+
+Optional [BelyiDB](https://github.com/michaelmusty/BelyiDB/tree/aa663d2aded41c6844f3237ac26f687f7382bda3) checks
+
+```sh
+python3 checks/prime_degree_trees.py --census /path/to/BelyiDB --census-seven /path/to/BelyiDB
+```
